@@ -1,0 +1,55 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# next.js
+.next/
+out/
+
+# production
+build/
+*.tgz
+
+# env files
+.env
+.env.*
+!.env.example
+.env*.local
+
+# secrets
+*.pem
+*.key
+*.pfx
+*.p12
+
+# debug
+npm-debug.log*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# testing
+.vitest/
+coverage/
+
+# CI artifacts
+.ci-results/
+artifact/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Separate project kept here temporarily — not part of this repo
+mytutor247/

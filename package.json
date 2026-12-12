@@ -1,0 +1,44 @@
+{
+  "name": "gls-replica",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "build:package": "node scripts/package-standalone.mjs",
+    "start": "node scripts/start-production.mjs --standalone",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "audit:api-routes": "node scripts/audit-api-routes.mjs",
+    "audit:external-origins": "node scripts/audit-external-origins.mjs",
+    "audit:runtime-sql": "node scripts/audit-runtime-sql.mjs",
+    "audit:sensitive-logging": "node scripts/audit-sensitive-logging.mjs",
+    "audit:module-boundaries": "node scripts/check-module-boundaries.mjs",
+    "audit:all": "npm run audit:api-routes && npm run audit:external-origins && npm run audit:runtime-sql && npm run audit:sensitive-logging && npm run audit:module-boundaries"
+  },
+  "dependencies": {
+    "@azure/storage-blob": "^12.26.0",
+    "bcryptjs": "^3.0.2",
+    "jose": "^6.0.11",
+    "next": "^15.3.3",
+    "pg": "^8.16.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "sanitize-html": "^2.16.0",
+    "server-only": "^0.0.1",
+    "zod": "^3.25.67"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^3.0.0",
+    "@types/node": "^22.15.0",
+    "@types/pg": "^8.15.4",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/sanitize-html": "^2.13.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.3"
+  }
+}
