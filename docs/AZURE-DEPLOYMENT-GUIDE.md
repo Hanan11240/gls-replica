@@ -692,17 +692,18 @@ The first admin cannot be created through the web interface (public signup never
 ```powershell
 .\infra\azure\create-admin-azure.ps1 `
     -ResourceGroup "rg-glsreplica-staging" `
-    -DeploymentName "glsrep-staging" `
-    -AdminEmail "your-email@example.com" `
-    -AdminName "Your Name"
+    -Email "your-email@example.com" `
+    -Name "Your Name"
+# -DeploymentName is optional; it defaults to the latest provision-* deployment in the resource group.
 ```
 
 **What happens:**
-1. Temporarily grants access to migration secret (same pattern as bootstrap).
-2. Runs the admin creation script inside the App Service container.
-3. Generates a **random password** (never displayed to anyone).
-4. The admin must use "Forgot Password" to set their own password.
-5. Revokes temporary access.
+1. Refuses if the App Service identity already has access to `migration-database-url`.
+2. Temporarily grants the identity `Key Vault Secrets User` on that one secret.
+3. Runs `scripts/azure-admin.mjs` inside the App Service (`az webapp exec`). It reads the operator login from Key Vault with the managed identity, checks the schema is migrated and that `users` and `sessions_log` are empty, then creates the admin and a `bootstrap_admin` record in one transaction. It never promotes or resets an existing account.
+4. Generates a **random password** (never displayed to anyone).
+5. The admin must use "Forgot Password" to set their own password.
+6. Revokes the temporary access in a `finally` block, even if the setup fails.
 
 ### 8.2 Set Your Password
 
