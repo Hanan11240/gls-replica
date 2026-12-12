@@ -310,31 +310,31 @@ var kvSecretsUserRole = '4633458b-17de-408a-b874-0445c86b69e6'
 var webIdentityId = webApp.identity.principalId
 
 resource rbacDbUrl 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(secretDbUrl.id, webIdentityId, kvSecretsUserRole)
+  name: guid(secretDbUrl.id, webApp.id, kvSecretsUserRole)
   scope: secretDbUrl
   properties: { roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', kvSecretsUserRole), principalId: webIdentityId, principalType: 'ServicePrincipal' }
 }
 
 resource rbacAuthSecret 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(secretAuthSecret.id, webIdentityId, kvSecretsUserRole)
+  name: guid(secretAuthSecret.id, webApp.id, kvSecretsUserRole)
   scope: secretAuthSecret
   properties: { roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', kvSecretsUserRole), principalId: webIdentityId, principalType: 'ServicePrincipal' }
 }
 
 resource rbacMfaKey 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(secretMfaKey.id, webIdentityId, kvSecretsUserRole)
+  name: guid(secretMfaKey.id, webApp.id, kvSecretsUserRole)
   scope: secretMfaKey
   properties: { roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', kvSecretsUserRole), principalId: webIdentityId, principalType: 'ServicePrincipal' }
 }
 
 resource rbacStorageConn 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(secretStorageConn.id, webIdentityId, kvSecretsUserRole)
+  name: guid(secretStorageConn.id, webApp.id, kvSecretsUserRole)
   scope: secretStorageConn
   properties: { roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', kvSecretsUserRole), principalId: webIdentityId, principalType: 'ServicePrincipal' }
 }
 
 resource rbacCron 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(secretCron.id, webIdentityId, kvSecretsUserRole)
+  name: guid(secretCron.id, webApp.id, kvSecretsUserRole)
   scope: secretCron
   properties: { roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', kvSecretsUserRole), principalId: webIdentityId, principalType: 'ServicePrincipal' }
 }
