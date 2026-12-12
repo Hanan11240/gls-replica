@@ -1,16 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { query } from "@/lib/db/pool";
+import { verifyCronSecret } from "@/lib/security/cron";
 
 export async function POST(request: NextRequest) {
-  const cronSecret = process.env.CRON_SECRET;
-  if (!cronSecret) {
-    return NextResponse.json({ error: "Cron not configured" }, { status: 503 });
-  }
-
-  const auth = request.headers.get("authorization");
-  if (!auth || auth !== `Bearer ${cronSecret}`) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const denied = verifyCronSecret(request);
+  if (denied) return denied;
 
   // Clean up expired login attempts (older than 1 hour)
   const loginResult = await query(

@@ -19,6 +19,7 @@ const EXPLICIT_PUBLIC = {
   "api/readiness/route.ts": "Readiness probe — no auth needed",
   "api/auth/login/route.ts": "Login endpoint — accepts credentials",
   "api/auth/signup/route.ts": "Signup endpoint — creates new accounts",
+  "api/auth/logout/route.ts": "Logout endpoint — only clears the caller's own session cookie",
 };
 
 const GUARD_PATTERNS = [
