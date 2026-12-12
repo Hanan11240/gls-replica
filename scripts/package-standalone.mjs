@@ -89,7 +89,8 @@ async function main() {
   if (!existsSync(scriptsTarget)) {
     execSync(`mkdir -p "${scriptsTarget}"`);
   }
-  const scriptsToCopy = ["start-production.mjs"];
+  // azure-admin.mjs runs inside the App Service via infra/azure/create-admin-azure.ps1.
+  const scriptsToCopy = ["start-production.mjs", "azure-admin.mjs"];
   for (const script of scriptsToCopy) {
     const src = join(process.cwd(), "scripts", script);
     if (existsSync(src)) {
