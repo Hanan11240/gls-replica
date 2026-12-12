@@ -12,7 +12,7 @@ const PUBLIC_PAGE_PATHS = new Set(["/", "/login", "/signup"]);
 
 const MUTATING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const response = NextResponse.next();
 
