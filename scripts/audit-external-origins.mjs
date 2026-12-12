@@ -30,7 +30,7 @@ const SAFE_PATTERNS = [
 ];
 
 const REVIEWED_FILES = new Set([
-  "src/middleware.ts",
+  "src/proxy.ts",
   "src/lib/auth/csrf.ts", // request.url only decides whether the path is under /api/; origin is checked against publicSiteOrigin()
   "src/lib/auth/session.ts",
 ]);
